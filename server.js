@@ -2,11 +2,13 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const connectDB = require('./config/connectDB');
+const userRoutes = require('./routes/users.route'); // adjust the path
 
 const app = express();
 
 // Middleware
 app.use(express.json());
+
 
 // CORS configuration
 app.use(cors({
@@ -19,10 +21,7 @@ connectDB();
 
 // Routes
 app.use('/api/auth', require('./routes/auth.route.js'));
-
-app.use("/api/orders", require("./routes/orders")); // ✅ Add this
-app.use("/api/products", require("./routes/products")); // ✅ Add this
-
+app.use('/api/users', userRoutes);  // <-- THIS IS CRUCIAL
 // Test route
 app.get('/test', (req, res) => {
   res.send("Backend is working!");
